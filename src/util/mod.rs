@@ -3,6 +3,7 @@ use md5::Context;
 pub mod dir;
 pub mod heap;
 pub mod pair;
+pub mod trip;
 
 pub fn generate_hash(input: &[u8]) -> [u8; 16] {
     let mut ctx = Context::new();
@@ -42,7 +43,7 @@ fn factors(x: i64) -> Vec<i64> {
     fs.into_iter().rev().collect()
 }
 
-pub fn lowest_common_factor(x: i64, y: i64) -> Option<i64> {
+pub fn greatest_common_divisor(x: i64, y: i64) -> Option<i64> {
     if x == 0 {
         return Some(y);
     }
@@ -64,11 +65,18 @@ pub fn lowest_common_factor(x: i64, y: i64) -> Option<i64> {
     x_factors.iter().find(|&xf| y_factors.contains(xf)).copied()
 }
 
+pub fn least_common_multiple(x: i64, y: i64) -> i64 {
+    match greatest_common_divisor(x, y) {
+        Some(gcd) => x * y / gcd,
+        None => x * y,
+    }
+}
+
 #[test]
 fn lowest_common_factor_test() {
-    assert_eq!(None, lowest_common_factor(5, 7));
-    assert_eq!(Some(2), lowest_common_factor(4, 6));
-    assert_eq!(Some(4), lowest_common_factor(4, 8));
-    assert_eq!(Some(3), lowest_common_factor(3, 9));
-    assert_eq!(Some(3), lowest_common_factor(6, 9));
+    assert_eq!(None, greatest_common_divisor(5, 7));
+    assert_eq!(Some(2), greatest_common_divisor(4, 6));
+    assert_eq!(Some(4), greatest_common_divisor(4, 8));
+    assert_eq!(Some(3), greatest_common_divisor(3, 9));
+    assert_eq!(Some(3), greatest_common_divisor(6, 9));
 }

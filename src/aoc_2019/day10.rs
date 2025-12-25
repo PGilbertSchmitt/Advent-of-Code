@@ -2,7 +2,7 @@ use std::f64::consts::TAU;
 
 use fxhash::{FxHashMap, FxHashSet};
 
-use crate::util::{lowest_common_factor, pair::Pair};
+use crate::util::{greatest_common_divisor, pair::Pair};
 
 const SAMPLE_1: &str = "
 .#..#
@@ -189,7 +189,7 @@ fn pregen_lowest_common_factors() -> FactorCache {
     let mut map = FxHashMap::default();
     for x in 0..40 {
         for y in x..40 {
-            if let Some(factor) = lowest_common_factor(x, y) {
+            if let Some(factor) = greatest_common_divisor(x, y) {
                 map.insert((x, y), factor);
                 map.insert((y, x), factor);
             }
