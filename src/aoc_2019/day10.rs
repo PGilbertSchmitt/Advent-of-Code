@@ -2,7 +2,7 @@ use std::f64::consts::TAU;
 
 use fxhash::{FxHashMap, FxHashSet};
 
-use crate::util::{Pair, lowest_common_factor};
+use crate::util::{lowest_common_factor, pair::Pair};
 
 const SAMPLE_1: &str = "
 .#..#

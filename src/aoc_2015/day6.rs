@@ -2,7 +2,7 @@ use core::str;
 use logos::{Lexer, Logos};
 use std::{collections::HashSet, fmt::Display};
 
-use crate::util::Pair;
+use crate::util::pair::Pair;
 
 #[derive(Logos)]
 #[logos(skip r"[ ,\n]", skip r"through")]

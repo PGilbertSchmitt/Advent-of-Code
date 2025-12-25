@@ -1,6 +1,6 @@
 use std::collections::HashSet;
 
-use crate::util::Pair;
+use crate::util::pair::Pair;
 
 fn dir_diff(dir: u8) -> Pair {
     match dir {

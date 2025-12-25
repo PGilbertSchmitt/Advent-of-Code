@@ -3,7 +3,7 @@
 
 use std::collections::HashMap;
 
-use crate::util::Pair;
+use crate::util::pair::Pair;
 
 type BoardState = [[bool; 100]; 100];
 

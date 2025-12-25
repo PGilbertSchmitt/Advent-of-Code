@@ -1,6 +1,6 @@
 use itertools::Itertools;
 
-use crate::aoc_2019::intcode_cpu::{IntCPU, Program};
+use crate::aoc_2019::intcode_cpu::{IntCPU, Program, StopPoint};
 
 const SAMPLE_1: &str = "3,15,3,16,1002,16,10,16,1,16,15,15,4,15,99,0,0";
 const SAMPLE_2: &str = "3,23,3,24,1002,24,10,24,1002,23,-1,23,101,5,23,23,1,24,23,23,4,23,99,0,0";
@@ -10,7 +10,7 @@ const SAMPLE_4: &str =
 const SAMPLE_5: &str = "3,52,1001,52,-5,52,3,53,1,52,56,54,1007,54,5,55,1005,55,26,1001,54,-5,54,1105,1,12,1,53,54,53,1008,54,0,55,1001,55,1,55,2,53,55,53,4,53,1001,56,-1,56,1005,56,6,99,0,0,0,0,10";
 const INPUT: &str = include_str!("./inputs/day7.txt");
 
-fn test_amplifier(program: &Program, config: Vec<i128>) -> i128 {
+fn test_amplifier(program: &Program, config: Vec<i64>) -> i64 {
     let mut last_output = 0;
     for x in config {
         let mut cpu = IntCPU::new(program);
@@ -22,7 +22,7 @@ fn test_amplifier(program: &Program, config: Vec<i128>) -> i128 {
     last_output
 }
 
-fn test_amplifier_with_feedback(program: &Program, config: &Vec<i128>) -> i128 {
+fn test_amplifier_with_feedback(program: &Program, config: &Vec<i64>) -> i64 {
     let mut amplifiers: Vec<IntCPU> = config
         .iter()
         .map(|&x| {
@@ -38,7 +38,9 @@ fn test_amplifier_with_feedback(program: &Program, config: &Vec<i128>) -> i128 {
         for amplifier in amplifiers.iter_mut() {
             if amplifier.unfinished() {
                 amplifier.push_input(last_output);
-                last_output = amplifier.next().unwrap();
+                if let StopPoint::Output(value) = amplifier.next() {
+                    last_output = value;
+                }
             } else {
                 break 'outer;
             }
@@ -50,7 +52,7 @@ fn test_amplifier_with_feedback(program: &Program, config: &Vec<i128>) -> i128 {
     final_output
 }
 
-fn find_largest_amplification(program: &Program) -> i128 {
+fn find_largest_amplification(program: &Program) -> i64 {
     let mut largest_output = 0;
     for config in (0..5).permutations(5) {
         largest_output = largest_output.max(test_amplifier(program, config));
@@ -58,7 +60,7 @@ fn find_largest_amplification(program: &Program) -> i128 {
     largest_output
 }
 
-fn find_largest_amplification_with_feedback(program: &Program) -> i128 {
+fn find_largest_amplification_with_feedback(program: &Program) -> i64 {
     let mut largest_output = 0;
     for config in (5..10).permutations(5) {
         largest_output = largest_output.max(test_amplifier_with_feedback(program, &config));
