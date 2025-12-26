@@ -84,9 +84,8 @@ impl IntCPU {
         }
     }
 
-    pub fn init(&mut self, pos_1: i64, pos_2: i64) {
-        self.program[1] = pos_1;
-        self.program[2] = pos_2;
+    pub fn init(&mut self, pos: usize, value: i64) {
+        self.program[pos] = value;
     }
 
     pub fn push_input(&mut self, value: i64) {
