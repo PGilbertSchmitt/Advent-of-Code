@@ -11,3 +11,6 @@ pub mod aoc_2019;
 
 #[cfg(test)]
 pub mod aoc_2025;
+
+#[cfg(test)]
+pub mod aoc_2026;
