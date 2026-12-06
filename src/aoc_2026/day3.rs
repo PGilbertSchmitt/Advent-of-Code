@@ -1,5 +1,4 @@
 use fxhash::FxHashSet;
-use itertools::Itertools;
 
 const SAMPLE_1: &'static str = "
 #.###
